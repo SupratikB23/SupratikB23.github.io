@@ -10,12 +10,22 @@
 ├── LICENSE
 ├── NOTICE
 ├── README.md
-├── index.html
-└── pics
+├── index.html          home: research landscape, experience, featured projects
+├── publications.html
+├── projects.html
+├── writing.html
+├── now.html
+├── posts/              blog post template
+└── assets/
+    ├── site.js         all site content (data) and rendering
+    ├── style.css
+    ├── SelfPicture2.jpeg
+    └── Supratik_Bhowal_CV.pdf
 </pre>
 
 <h2>Technologies Used</h2>
 <ul>
   <li>HTML5</li>
   <li>CSS3</li>
+  <li>Vanilla JavaScript (no build step)</li>
 </ul>
