@@ -164,6 +164,12 @@ const EXPERIENCE = [
     key: "research", title: "Research", note: "labs, fellowships, supervised work",
     items: [
       {
+        id: "mercial", org: "Mercial AI Safety", role: "Research Fellow",
+        when: "Nov 2026 – Present", where: "Remote", current: true,
+        desc: "Researching ‘Agentic Reasoning vs Whole-Trace Monitorability’.",
+        sup: ["Sudhiksha Kandavel Rajan", "https://www.linkedin.com/in/sudhiksha-kandavel-rajan/"], supLabel: "Facilitated by",
+      },
+      {
         id: "genai", org: "IEM GenAI Centre of Excellence", role: "Research Co-Lead",
         when: "Aug 2026 – Present", where: "Kolkata", current: true,
         desc: "Leading two research groups, setting project direction and reviewing research output across teams.",
@@ -572,7 +578,7 @@ function renderExperience(el) {
               <div class="where">${esc(x.where)}</div>
               ${x.desc ? `<div class="desc">${esc(x.desc)}${x.bullets ? `<ul>${x.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>` : ""}
               ${x.live ? `<div class="live"><a class="link" href="${x.live[1]}" target="_blank" rel="noopener">${esc(x.live[0])} ↗</a></div>` : ""}
-              ${x.sup ? `<div class="sup">Supervised by <a class="link" href="${x.sup[1]}" target="_blank" rel="noopener">${esc(x.sup[0])}</a></div>` : ""}
+              ${x.sup ? `<div class="sup">${x.supLabel || "Supervised by"} <a class="link" href="${x.sup[1]}" target="_blank" rel="noopener">${esc(x.sup[0])}</a></div>` : ""}
               ${refs.length ? `<div class="refs">${refs.map((r) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.kind.split(" · ")[0] === "Project" ? r.title : r.kind.split(" · ")[0])} →</a>`).join("")}</div>` : ""}
             </li>`;
           }).join("")}
@@ -633,7 +639,7 @@ function Landscape(host) {
 
   const hint = document.createElement("div");
   hint.className = "ls-hint";
-  hint.innerHTML = `<span class="ls-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z" fill="currentColor"/></svg>Click any node</span><span class="ls-hint-txt">to see the papers and roles behind it. <b>Drag</b> to rearrange.</span>`;
+  hint.innerHTML = `<span class="ls-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z" fill="currentColor"/></svg>${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} any node</span><span class="ls-hint-txt">to see the papers and roles behind it. <b>Drag</b> to rearrange.</span>`;
   host.appendChild(hint);
   // shine the hint once, the first time the map scrolls into view
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -882,7 +888,7 @@ function Landscape(host) {
     const [mx, my] = local(e);
     const n = hit(mx, my);
     downAt = [mx, my, n];
-    if (n) { drag = n; canvas.setPointerCapture(e.pointerId); canvas.classList.add("dragging"); }
+    if (n && e.pointerType !== "touch") { drag = n; canvas.setPointerCapture(e.pointerId); canvas.classList.add("dragging"); }
   });
   canvas.addEventListener("pointermove", (e) => {
     const [mx, my] = local(e);
