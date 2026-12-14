@@ -255,7 +255,7 @@ em, .ital { font-family: var(--serif); font-style: italic; font-size: 1.08em; le
     var(--paper);
   overflow: hidden;
 }
-.landscape canvas { display: block; width: 100%; height: 460px; cursor: grab; touch-action: none; }
+.landscape canvas { display: block; width: 100%; height: 460px; cursor: grab; touch-action: pan-y pinch-zoom; }
 .landscape canvas.dragging { cursor: grabbing; }
 .landscape canvas.pointer { cursor: pointer; }
 .landscape.tall canvas { height: 600px; }
@@ -485,7 +485,7 @@ em, .ital { font-family: var(--serif); font-style: italic; font-size: 1.08em; le
 }
 .footer-readout b { color: var(--ink); font-weight: 500; }
 .footer-readout .abl { color: var(--accent); }
-@media (max-width: 560px) { .footer-readout .r { display: none; } }
+@media (max-width: 560px) { .footer-readout { white-space: normal; line-height: 1.5; } .footer-readout .r { display: none; } }
 
 /* show more */
 .show-more {
